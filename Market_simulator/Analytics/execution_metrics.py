@@ -1,16 +1,7 @@
 import Dataframe_conversions
 import pandas as pd 
 import numpy as np
-def build_ohlc(tape_df, freq="1min"):
-    ohlc = (
-        tape_df
-        .set_index("timestamp")["price"]
-        .resample(freq)
-        .ohlc()
-        .dropna()
-    )
-    assert (ohlc["low"] <= ohlc["high"]).all() 
-    return ohlc
+
 def total_volume(tape_df: pd.DataFrame):
     return tape_df.qty.sum()
 

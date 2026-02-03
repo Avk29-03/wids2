@@ -8,7 +8,7 @@ from Analytics.Dataframe_conversions import tape_to_df, l1_to_df, l2_to_df
 from Analytics.execution_metrics import vwap
 from Analytics.quote_metrics import mid_price_volatility
 from Analytics.depth_metrics import order_book_imbalance
-
+from Visualizer.plotting import generate_report
 
 
 from Analytics.Validations import validate_all
@@ -47,9 +47,14 @@ def run_simulation(seed=42):
     l2_df   = l2_to_df(l2_snaps)
     validate_all(tape_df, l1_df, l2_df)
 
-    vwap_value = vwap(tape_df)
-    mid_vol    = mid_price_volatility(l1_df)
-    imbalance  = order_book_imbalance(l2_df)
+   
+
+    generate_report(
+        tape_df=tape_df,
+        l1_df=l1_df,
+        l2_df=l2_df,
+        filename="simulation_report.pdf"
+    )
 
 
 
