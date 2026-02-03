@@ -16,8 +16,6 @@ def trade_price_volatility(tape_df: pd.DataFrame):
     returns = trade_log_returns(tape_df)
     return returns.std()
 
-def avg_trade_size(tape_df: pd.DataFrame):
-    return tape_df.qty.mean()
 
 
 
@@ -31,16 +29,5 @@ def trade_price_vol(tape_df: pd.DataFrame):
     return tape_df.price.pct_change().std()
 
 
-def trade_count(tape_df: pd.DataFrame):
-    return len(tape_df)
-def trades_per_second(tape_df: pd.DataFrame):
-    duration = tape_df.timestamp.max() - tape_df.timestamp.min()
-    return len(tape_df) / duration
-
-
-
-def volume_profile(tape_df: pd.DataFrame, bin_size):
-    bins = (tape_df.price / bin_size).round() * bin_size
-    return tape_df.groupby(bins).qty.sum()
 
 

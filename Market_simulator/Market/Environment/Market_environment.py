@@ -95,8 +95,8 @@ class MarketEnvironment:
             trades = self.book.add_order(event.payload)
             if trades is not None:
                 for t in trades:
-                    trade = t._replace(timestamp=self.scheduler.now)
-                    self.tape.record_trade(trade)
+                    t.timestamp = self.scheduler.now
+                    self.tape.record_trade(t)
         elif event.event_type == EventType.ORDER_CANCELLATION:
             self.book.cancel(event.payload["order_id"])
         elif event.event_type == EventType.AGENT_ACTION:
@@ -107,10 +107,10 @@ class MarketEnvironment:
         if self.closed:
             return
         self.maybe_snapshot()
-        for agent in self.agents:
+        ''' for agent in self.agents:
             action = agent.get_action(market_view)
             if action:
-                self.process_action(agent, action)
+                self.process_action(agent, action)'''
 
         '''elif event.event_type == EventType.SNAPSHOT_L1:
             if self.closed:

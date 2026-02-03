@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-@dataclass(frozen=True)
+@dataclass
 class Trade:
     trade_id: int
     buy_order_id: int

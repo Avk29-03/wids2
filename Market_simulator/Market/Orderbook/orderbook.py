@@ -14,7 +14,7 @@ class OrderBook:
             best_price = self.sells.best_price()
             if best_price is None:
                 break
-            is_market = (order.type == OrderType.MARKET)
+            is_market = (order.order_type == OrderType.MARKET)
 
             if not is_market and best_price > order.price:
                 break
@@ -32,7 +32,8 @@ class OrderBook:
                 sell_order_id = resting.id,
                 seller_id = resting.agent_id,
                 price = best_price,
-                qty = trade_qty
+                qty = trade_qty,
+                timestamp = None
             )
             trades.append(trade)
             self.trade_id_counter += 1
@@ -50,7 +51,7 @@ class OrderBook:
             best_price = self.buys.best_price()
             if best_price is None:
                 break
-            is_market = (order.type == OrderType.MARKET)
+            is_market = (order.order_type == OrderType.MARKET)
 
             if not is_market and best_price < order.price:
                 break
@@ -69,11 +70,13 @@ class OrderBook:
                 seller_id = order.agent_id,
                 price = best_price,
                 qty = trade_qty,
+                timestamp = None
             )
             trades.append(trade)
             self.trade_id_counter += 1
             order.qty -= trade_qty
             resting.qty -= trade_qty
+            limit.total_qty -= trade_qty
             if resting.qty == 0:
                 limit.remove(resting)
                 del self.order_map[resting.id]

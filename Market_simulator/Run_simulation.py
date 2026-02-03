@@ -9,7 +9,7 @@ from Analytics.execution_metrics import vwap
 from Analytics.quote_metrics import mid_price_volatility
 from Analytics.depth_metrics import order_book_imbalance
 from Visualizer.plotting import generate_report
-
+from Market.Orderbook.Enum import OrderType
 
 from Analytics.Validations import validate_all
 def generate_random_orders(n, base_price, price_std, qty_dist):
@@ -23,9 +23,9 @@ def generate_random_orders(n, base_price, price_std, qty_dist):
         else:
             qty = random.randint(1, 100)
         order_type = random.choices([1, 2], weights=[0.8, 0.2])[0]  # 1 for market, 2 for limit
-        if order_type == 1:
+        if order_type == 2:
             price = 0  # price is irrelevant for market orders
-        order = Order(id= i, timestamp=timestamp, agent_id = random.randint(1,50),side=side, price=price, qty=qty, order_type=order_type)
+        order = Order(id= i, timestamp=timestamp, agent_id = random.randint(1,50),side=side, price=price, qty=qty, order_type= OrderType(order_type))
         orders.append(order)
     orders.sort(key=lambda o: o.timestamp)
     return orders

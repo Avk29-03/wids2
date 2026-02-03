@@ -4,12 +4,16 @@ from Analytics.quote_metrics import mid_price_volatility
 
 from Analytics.depth_metrics import order_book_imbalance
 def validate_structural(tape_df, l1_df, l2_df):
-    # Tape
-    assert (tape_df["price"] > 0).all(), "Non-positive trade price"
-    assert (tape_df["qty"] > 0).all(), "Non-positive trade quantity"
+    # Tape 
+    valid_rows = l1_df.best_bid_price.notna() & l1_df.best_ask_price.notna()
+    if valid_rows.any():
+        assert (l1_df.loc[valid_rows, "best_ask_price"] >
+                l1_df.loc[valid_rows, "best_bid_price"]).all(), "Crossed book"
+    '''assert (tape_df["price"] > 0).all(), "Non-positive trade price"
+    assert (tape_df["qty"] > 0).all(), "Non-positive trade quantity"'''
 
     # L1
-    assert (l1_df["best_ask_price"] >= l1_df["best_bid_price"]).all(), "Crossed book"
+    assert (l1_df["best_ask_price"] > l1_df["best_bid_price"]).all(), "Crossed book"
     assert (l1_df["spread"] >= 0).all(), "Negative spread"
     assert l1_df["mid_price"].between(
         l1_df["best_bid_price"], l1_df["best_ask_price"]

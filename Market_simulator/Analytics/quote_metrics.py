@@ -26,10 +26,5 @@ def spread_volatility(l1_df):
     return l1_df.spread.std()
 
 
-def spread_distribution(l1_df):
-    return l1_df.spread.value_counts(normalize=True)
-def time_weighted_mid(l1_df):
-    return l1_df.mid_price.mean()
-def time_weighted_mid(l1_df):
-    return l1_df.mid_price.mean()
+
 

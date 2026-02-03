@@ -12,8 +12,8 @@ class EventType(Enum):
     SNAPSHOT_L2 = 7
 @dataclass(order=True) #lets us compare by time and then seq
 class Event:
-    event_type: EventType = field(compare=False)
     time: float
     seq : int
     payload: Any = field(compare=False)
+    event_type: EventType = field(compare=False)
 
