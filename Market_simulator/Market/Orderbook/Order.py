@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from Limit import Limit
+from .Limit import Limit
 @dataclass
 class Order:
     id: int

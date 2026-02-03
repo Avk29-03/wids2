@@ -1,5 +1,5 @@
 import heapq
-from Limit import Limit
+from .Limit import Limit
 class BookSide:
     def __init__(self, is_sell =True):
         self.limits = {}

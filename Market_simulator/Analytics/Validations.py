@@ -5,24 +5,24 @@ from Analytics.quote_metrics import mid_price_volatility
 from Analytics.depth_metrics import order_book_imbalance
 def validate_structural(tape_df, l1_df, l2_df):
     # Tape
-    assert (tape_df.price > 0).all(), "Non-positive trade price"
-    assert (tape_df.qty > 0).all(), "Non-positive trade quantity"
+    assert (tape_df["price"] > 0).all(), "Non-positive trade price"
+    assert (tape_df["qty"] > 0).all(), "Non-positive trade quantity"
 
     # L1
-    assert (l1_df.best_ask >= l1_df.best_bid).all(), "Crossed book"
-    assert (l1_df.spread >= 0).all(), "Negative spread"
-    assert l1_df.mid_price.between(
-        l1_df.best_bid, l1_df.best_ask
+    assert (l1_df["best_ask_price"] >= l1_df["best_bid_price"]).all(), "Crossed book"
+    assert (l1_df["spread"] >= 0).all(), "Negative spread"
+    assert l1_df["mid_price"].between(
+        l1_df["best_bid_price"], l1_df["best_ask_price"]
     ).all(), "Mid outside bid-ask"
 
     # L2
-    assert (l2_df.size > 0).all(), "Non-positive depth"
-    assert l2_df.side.isin(["B", "S"]).all(), "Invalid L2 side"
+    assert (l2_df["size"] > 0).all(), "Non-positive depth"
+    assert l2_df["side"].isin(["B", "S"]).all(), "Invalid L2 side"
 
 def validate_execution_metrics(tape_df):
     v = vwap(tape_df)
 
-    assert tape_df.price.min() <= v <= tape_df.price.max(), \
+    assert tape_df["price"].min() <= v <= tape_df["price"].max(), \
         "VWAP outside trade price range"
 def validate_microstructure_consistency(tape_df, l1_df):
     trade_vol = trade_price_volatility(tape_df)

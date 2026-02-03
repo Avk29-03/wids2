@@ -1,11 +1,11 @@
-from Order import Order
+
 class Limit:
     def __init__(self,price):
         self.price = price
         self.head = None
         self.tail = None
         self.total_qty = 0
-    def append(self, order: Order):
+    def append(self, order):
         order.limit = self
 
         if self.tail is None:

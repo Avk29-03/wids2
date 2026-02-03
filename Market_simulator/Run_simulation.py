@@ -25,7 +25,7 @@ def generate_random_orders(n, base_price, price_std, qty_dist):
         order_type = random.choices([1, 2], weights=[0.8, 0.2])[0]  # 1 for market, 2 for limit
         if order_type == 1:
             price = 0  # price is irrelevant for market orders
-        order = Order(id= i, timestamp=timestamp, agent_id = random.randint(1,50),side=side, price=price, qty=qty, type=order_type)
+        order = Order(id= i, timestamp=timestamp, agent_id = random.randint(1,50),side=side, price=price, qty=qty, order_type=order_type)
         orders.append(order)
     orders.sort(key=lambda o: o.timestamp)
     return orders
@@ -54,8 +54,11 @@ def run_simulation(seed=42):
         l1_df=l1_df,
         l2_df=l2_df,
         filename="simulation_report.pdf"
+
     )
 
+if __name__ == "__main__":
+    run_simulation()
 
 
     

@@ -8,4 +8,4 @@ class Trade:
     seller_id: int
     price: float
     qty: int
-    timestamp: float
+    timestamp: float | None 

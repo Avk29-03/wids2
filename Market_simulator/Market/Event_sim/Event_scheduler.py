@@ -1,6 +1,6 @@
 import heapq
-from Events import EventType, Event
-from Environment.Market_environment import MarketEnvironment
+from .Events import EventType, Event
+
 class EventScheduler():
     def __init__(self, handler ):
         self.now = 0
@@ -13,21 +13,20 @@ class EventScheduler():
         event = Event(event_type=event_type, time=event_time, seq=self._seq, payload=payload)
         heapq.heappush(self._queue, event)
     
-    def next_event(self):
-        if  not self._queue:
-            return None            
-        else:
-            return heapq.heappop(self._queue)
+    def next_event(self) -> Event:
+        return heapq.heappop(self._queue)
+
     def run(self, until=None):
         while self._queue:
             event = self.next_event()
-            if event.type == EventType.MARKET_CLOSE:
-                self.handler(event)
-                break
             if until is not None and event.time > until:
                  break
             assert event.time >= self.now, "Event time moved backwards"
-
-
             self.now = event.time
             self.handler(event)
+            if event.event_type == EventType.MARKET_CLOSE:
+                self.handler(event)
+                break
+
+
+       

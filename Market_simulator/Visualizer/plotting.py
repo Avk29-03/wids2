@@ -1,11 +1,11 @@
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
-from ohlc_plotting import (
+from .ohlc_plotting import (
     build_ohlc, build_volume,
     plot_candles, plot_volume
 )
-from quote_plots import plot_spread, plot_mid_price
+from .quote_plots import plot_spread, plot_mid_price
 
 
 def generate_report(tape_df, l1_df, l2_df=None,

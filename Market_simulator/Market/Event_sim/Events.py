@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
@@ -8,11 +8,12 @@ class EventType(Enum):
     MARKET_OPEN = 3
     MARKET_CLOSE = 4
     AGENT_ACTION = 5
-    L1_SNAPSHOT = 6
-    L2_SNAPSHOT = 7
+    SNAPSHOT_L1 = 6
+    SNAPSHOT_L2 = 7
 @dataclass(order=True) #lets us compare by time and then seq
 class Event:
-    event_type: EventType
+    event_type: EventType = field(compare=False)
     time: float
     seq : int
-    payload: Any = None
+    payload: Any = field(compare=False)
+

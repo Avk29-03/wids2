@@ -1,13 +1,15 @@
-from Bookside_heap import BookSide
-from Enum import OrderType
-from Order import Order
-from Trade import Trade
+from .Bookside_heap import BookSide
+from .Enum import OrderType
+from .Order import Order
+from .Trade import Trade
 class OrderBook:
     def __init__(self):
         self.buys = BookSide(is_sell =False)
         self.sells = BookSide(is_sell =True)
         self.order_map = {}
-    def _match_buy(self, order: Order) -> Trade:
+        self.trade_id_counter = 0
+    def _match_buy(self, order: Order) -> list[Trade]:
+        trades = []
         while order.qty > 0:
             best_price = self.sells.best_price()
             if best_price is None:
@@ -24,16 +26,16 @@ class OrderBook:
                 continue
             trade_qty = min(order.qty, resting.qty)
             trade = Trade(
-                trade_id = 0,
+                trade_id = self.trade_id_counter,
                 buy_order_id = order.id,
                 buyer_id = order.agent_id,
                 sell_order_id = resting.id,
                 seller_id = resting.agent_id,
                 price = best_price,
-                qty = trade_qty,
-                timestamp = order.timestamp
+                qty = trade_qty
             )
-
+            trades.append(trade)
+            self.trade_id_counter += 1
             order.qty -= trade_qty
             resting.qty -= trade_qty
             limit.total_qty -= trade_qty
@@ -41,8 +43,9 @@ class OrderBook:
                 limit.remove(resting)
                 del self.order_map[resting.id]
                 self.sells.remove_limit_if_empty(limit)
-            return trade
-    def _match_sell(self, order: Order)-> Trade:
+        return trades
+    def _match_sell(self, order: Order)-> list[Trade]:
+        trades = []
         while order.qty > 0:
             best_price = self.buys.best_price()
             if best_price is None:
@@ -59,32 +62,32 @@ class OrderBook:
 
             trade_qty = min(order.qty, resting.qty)
             trade = Trade(
-                trade_id = 0,
+                trade_id = self.trade_id_counter,
                 buy_order_id = resting.id,
                 buyer_id = resting.agent_id,
                 sell_order_id = order.id,
                 seller_id = order.agent_id,
                 price = best_price,
                 qty = trade_qty,
-                timestamp = order.timestamp
             )
-
+            trades.append(trade)
+            self.trade_id_counter += 1
             order.qty -= trade_qty
             resting.qty -= trade_qty
             if resting.qty == 0:
                 limit.remove(resting)
                 del self.order_map[resting.id]
                 self.buys.remove_limit_if_empty(limit)
-            return trade
-    def add_order(self, order: Order) -> Trade:
+        return trades
+    def add_order(self, order: Order) -> list[Trade]:
         if order.side == "B":
             trade =self._match_buy(order)
         else:
             trade = self._match_sell(order)
-        if order.type == OrderType.LIMIT and order.qty > 0:
+        if order.order_type == OrderType.LIMIT and order.qty > 0:
             self._add_to_book(order)
 
-        if order.type == OrderType.MARKET:
+        if order.order_type == OrderType.MARKET:
              order.qty = 0   # explicitly consume / cancel remainder
         return trade
     def _add_to_book(self, order: Order):
@@ -108,4 +111,4 @@ class OrderBook:
         self.buys = BookSide(is_sell =False)
         self.sells = BookSide(is_sell =True)
         self.order_map = {}
-        self.trades = []
+        self.trade_id_counter = 0
